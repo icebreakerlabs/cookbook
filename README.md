@@ -65,7 +65,9 @@ Each skill is one file:
 
 ```
 skills/<name>/                  # or skills/community/<name>/
-└── SKILL.md        # the full workflow: frontmatter, when to use, and steps
+├── SKILL.md        # the full workflow: frontmatter, when to use, and steps
+└── USAGE.md        # how to use it: summary, what you get, example asks
+                    # (required for Icebreaker-maintained skills)
 ```
 
 ## Compatibility notes

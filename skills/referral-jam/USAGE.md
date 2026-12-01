@@ -2,7 +2,7 @@
 
 ## Summary
 
-Use this skill when someone new joins your team and you want to map their network against your open roles (or other target profiles). It surfaces people they are likely to recognize so they can make intros.
+Use this skill when someone new joins your team and you want to map their network against your open roles. It surfaces people they are likely to recognize so they can make intros.
 
 ## What you get
 

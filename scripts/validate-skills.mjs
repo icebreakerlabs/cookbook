@@ -48,14 +48,19 @@ function parseFrontmatter(raw, file) {
     const key = kv[1];
     let value = kv[2].trim();
     if (value === '' || value === '|' || value === '>') {
+      const isScalar = value === '|' || value === '>';
       const block = [];
       i += 1;
       while (i < lines.length && (/^(\s+|- )/.test(lines[i]) || !lines[i].trim())) {
         const item = /^\s+-\s+(.*)$/.exec(lines[i]);
-        if (item) block.push(unquote(item[1].trim()));
+        if (isScalar) {
+          if (lines[i].trim()) block.push(lines[i].trim());
+        } else if (item) {
+          block.push(unquote(item[1].trim()));
+        }
         i += 1;
       }
-      data[key] = block;
+      data[key] = isScalar ? block.join('\n') : block;
       continue;
     }
     if (value.startsWith('-')) {
@@ -98,7 +103,7 @@ function parseUsage(raw, file) {
   const exampleBody = sections['example asks'] ?? '';
   const exampleAsks = exampleBody
     .split('\n')
-    .map((line) => line.replace(/^\s*[-*]\s+/, '').trim())
+    .map((line) => /^\s*[-*]\s+(.*)$/.exec(line)?.[1].trim())
     .filter((line) => line && !line.startsWith('#'));
 
   if (!summary) error(file, 'missing or empty "## Summary" section');

@@ -61,11 +61,13 @@ reduced (slower, serial) form elsewhere.
 Icebreaker-maintained skills live in `skills/<name>/`. User-submitted skills
 live in [`skills/community/<name>/`](skills/community).
 
-Each skill is one file:
+Each skill is a directory containing these files:
 
 ```
 skills/<name>/                  # or skills/community/<name>/
-└── SKILL.md        # the full workflow: frontmatter, when to use, and steps
+├── SKILL.md        # the full workflow: frontmatter, when to use, and steps
+└── USAGE.md        # how to use it: summary, what you get, example asks
+                    # (required for Icebreaker-maintained skills)
 ```
 
 ## Compatibility notes

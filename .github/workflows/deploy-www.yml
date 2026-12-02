@@ -1,0 +1,34 @@
+name: Deploy www
+
+# After a skill change merges to main, trigger a www production deploy so
+# icebreaker.xyz/prompts picks up the Cookbook without a www PR.
+# Requires Actions secret VERCEL_DEPLOY_HOOK_WWW (a Vercel Deploy Hook for the
+# www project on main). Nightly run is a backstop if a hook POST is missed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Trigger Vercel hook
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: POST Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_WWW }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HOOK}" ]; then
+            echo "VERCEL_DEPLOY_HOOK_WWW is not set. Add it as a cookbook Actions secret after creating a Vercel Deploy Hook for www on main (ICE-7074 step 9)."
+            exit 1
+          fi
+          # Don't print the hook URL. -f fails on HTTP errors; -sS keeps errors visible.
+          curl -fsS -X POST "$HOOK" -o /tmp/hook-response.txt -w "HTTP %{http_code}\n"
+          echo "Vercel deploy hook accepted."

@@ -8,11 +8,12 @@ requires: Icebreaker MCP.
 
 # Find companies hiring in your network
 
-Map every company your trusted connections work at, look for hiring signals at
-each one, rank by signal strength and how close you are, and show who can
-introduce you. This skill only reads. It does not save lists, turn on monitors,
-sync anyone, or send messages. At the end it offers those steps and waits for a
-yes.
+Start from your network and work outward: pull your trusted connections, group
+them by where they work now, and check each company for hiring signals. Rank
+companies by how strong and recent those signals are and how well you know
+people there, then show who you know and the warmest path in. Read only; it does
+not save lists, turn on monitors, sync anyone, or send messages until you say
+yes at the end.
 
 **When to use:** "Which companies in my network are hiring a <role>?", "who do I
 know at teams that are growing?", "find warm paths into companies that might be

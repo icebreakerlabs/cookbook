@@ -3,7 +3,7 @@ name: find-hiring-in-your-network
 slug: find-hiring-in-your-network
 description: Find companies that have an open role you care about, in or near your network, and see who can introduce you. Read only.
 updated: 2026-12-08
-requires: Icebreaker MCP. Free plan for search. Starter or higher to save a shared list.
+requires: Icebreaker MCP.
 ---
 
 # Find companies hiring in your network
@@ -152,8 +152,8 @@ synced.
 Ask the user if they want any of these. Do none of them until they say yes.
 
 - **A CSV** of the table.
-- **A shared list** of the people you found. This needs Starter or higher and a
-  team. Lists hold people only, so the CSV carries the role and the path.
+- **A shared list** of the people you found. Lists hold people only, so the CSV
+  carries the role and the path.
 - **A daily email** about what these people post. Point them to
   [monitor-list-for-hiring](https://www.icebreaker.xyz/prompts/monitor-list-for-hiring),
   which sets that up on a team list.

@@ -24,7 +24,7 @@ gracefully and tell you when a step needs one. Full tool reference:
 
 | Skill | What it does |
 |-------|--------------|
-| [`find-hiring-in-your-network`](skills/find-hiring-in-your-network) | Find companies with an open role in or near your network and see who can introduce you. Read only; offers a list or a monitor at the end. |
+| [`find-hiring-in-your-network`](skills/find-hiring-in-your-network) | Exhaustively scan companies your trusted connections work at for hiring signals, rank by evidence and warmth, and show intro paths. Read only; offers a list or a monitor at the end. |
 | [`network-lead-scan`](skills/network-lead-scan) | Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a shared team list. |
 | [`referral-jam`](skills/referral-jam) | Find people in a new teammate's network who fit your open roles, and draft referral notes they can send. |
 | [`sync-team-trusted-connections`](skills/sync-team-trusted-connections) | For team admins: find a teammate's closest connections, pick who to sync, and queue syncs for them. |

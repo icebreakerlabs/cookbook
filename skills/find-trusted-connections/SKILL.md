@@ -33,11 +33,10 @@ closest to", "build a list of the people <person> has worked with", or "map
 - **Anything to emphasize** (optional): employers or schools that matter more
   than usual, or a maximum list size.
 
-## 1. Check access and sync status
+## 1. Check access, identify the person, and check sync status
 
 ```
 get_entitlements_tool()
-queue_network_sync_status_tool(social_path="linkedin/<handle>")
 ```
 
 - Confirm the plan covers lists. If it doesn't, you can still run the ranking
@@ -45,6 +44,26 @@ queue_network_sync_status_tool(social_path="linkedin/<handle>")
 - Confirm the person's LinkedIn network is synced. If the status isn't
   `completed`, stop and tell the user. Don't queue a sync as part of this step.
   Offer it as a follow-up (see "Queue syncs" below).
+
+Identify the person before checking their sync status, so you check the right
+path:
+
+- **Yourself:** look yourself up with `lookup_viewer_tool()` (step 2).
+- **Someone else, given a LinkedIn URL:** take `<handle>` from the URL.
+- **Someone else, given a name:** call
+  `get_team_collaborators(company_domain="<team.com>")` and match the name. Use
+  the teammate's `omni_profile.social_name` or LinkedIn path from
+  `linked_accounts`. If more than one teammate matches, ask which one. If none
+  match, stop and ask for their LinkedIn URL.
+
+Then check the sync status. `<path>` is the person's `linkedin/<handle>` when
+you have it, otherwise their `profile/<id>`:
+
+```
+queue_network_sync_status_tool(social_path="<path>")
+```
+
+For a teammate, also pass `teamDomainScope="<team.com>"`.
 
 ## 2. Look up the person and pull their network
 
@@ -87,8 +106,11 @@ Write a short script over the saved pages.
 
 - Dedupe people by `omni_profile.social_name`.
 - Keep each person's verified LinkedIn path as `linkedin/<handle>`. People with
-  no LinkedIn path or no work history can't be scored. Count them and report the
-  number, but leave them out of the ranking.
+  no LinkedIn path can't be scored, and neither can people with no work history
+  and no education history. Count them and report the number, but leave them out
+  of the ranking.
+- People with education history but no work history can still be school-only
+  ties. Keep them, and place them in the school-only group below.
 - Drop company accounts, brand accounts and bots.
 - Match shared employers by `companyUserName`, then company URL, then a
   normalized company name. Compare `startDate` and `endDate` to find overlap.
@@ -119,20 +141,21 @@ method.
 
 ## 4. Find the cutoff
 
-The cutoff goes at the biggest drop in score.
+The cutoff is where the ties turn weak: after the people who share an employer
+with the person, and before the school-only ties.
 
-1. List the gap between each pair of neighbouring scores.
-2. Ignore the first three ranks (a lone top scorer isn't a cutoff) and anything
-   once ties turn weak (for example, school-only ties).
-3. The biggest remaining gap is the cutoff. Never split people who share the same
-   score.
-4. Report it: how many people are above the line, the score at the last rank above
-   it and the first rank below it, and the size of the gap. Also report what sits
-   below the line (for example "school-only ties") and the runner-up cutoff if one
-   is close, so the user can pick a tighter or looser list.
-5. If no gap stands out (for example, the biggest gap is only a few points), say
-   there's no clear break, show the user two or three candidate list sizes, and
-   let them choose.
+1. Put groups 1 to 3 above the line: same company with overlapping dates, current
+   colleagues, and same employer with no overlap.
+2. Put group 4 below the line: school-only ties, and people with no tie found.
+3. Because the groups are ordered, the same data always gives the same line.
+   Never split a group.
+4. Report it: how many people are above the line, how many of them fall in each
+   group, and what sits below the line (for example "school-only ties"). Also
+   give the tighter sizes the user could pick instead, such as only the people
+   who overlapped in time or only current colleagues.
+5. If there's no clear break (for example, almost everyone shares an employer, or
+   almost no one does), say so, show the user two or three candidate list sizes
+   based on the groups, and let them choose.
 
 Applying the same rule to the same data should always give the same list. If the
 user asks for a different size, use that instead and say it's their choice.
@@ -169,10 +192,11 @@ Report any handle the list rejected. Link to the list:
 ## Output format
 
 1. **Summary line**: who it's for, how many connections were pulled, how many
-   were scored, and how many couldn't be (no LinkedIn path or no work history).
-2. **Cutoff**: N people above the line. Rank N scores X, rank N+1 scores Y, a gap
-   of Z, the biggest in the list. What sits below the line.
-3. **Top 10 table**: rank, name, current role and company, shared history, score.
+   were scored, and how many couldn't be (no LinkedIn path, or no work or
+   education history).
+2. **Cutoff**: N people above the line, how many fall in each group, and what
+   sits below the line.
+3. **Top 10 table**: rank, name, current role and company, shared history.
 4. **List link** and member count, once saved.
 5. **Caveats**: that overlap suggests a relationship without confirming it, and
    any people matched on weak evidence.
@@ -272,8 +296,15 @@ whole list by default.
    `list_network_syncs_tool(status="pending")` and
    `cancel_network_sync_tool(queue_entry_id="<id>")`.
 
-To queue on behalf of a teammate, a team admin passes `collaborator_pkid` (from
-`get_team_collaborators`) and `teamDomainScope`. If the pkid is missing, don't queue.
+To queue on behalf of a teammate, a team admin first looks the teammate up:
+
+```
+get_team_collaborators(company_domain="<team.com>")
+```
+
+Match the teammate by name or profile, then pass their `pkid` as
+`collaborator_pkid`, along with `teamDomainScope`. If there's no `pkid` for them,
+don't queue.
 
 ### Get contact info
 
@@ -327,19 +358,19 @@ This is an example with made-up people and companies.
 > **Likely trusted connections for Alex Example**
 >
 > Pulled 1,204 first-degree connections. Scored 1,150. 54 couldn't be scored (no
-> LinkedIn path or no work history).
+> LinkedIn path, or no work or education history).
 >
-> **Cutoff:** 38 people above the line. Rank 38 scores 71 and rank 39 scores 42, a
-> gap of 29. That's the biggest gap in the list. Everyone above it shares an employer
-> with Alex. Below it the ties are school only.
+> **Cutoff:** 38 people above the line. Everyone above it shares an employer
+> with Alex. Below it the ties are school only. For a tighter list, 27 of the 38
+> worked at a shared employer at the same time as Alex.
 >
-> | Rank | Name | Now | Shared history | Score |
-> |------|------|-----|----------------|-------|
-> | 1 | Riley Placeholder | VP Product, Sample Labs | Example Corp 2019–2023, same time as Alex (about 40 months). Founder role there. | 142 |
-> | 2 | Jordan Sample | Partner, Demo Ventures | Example Corp 2020–2022, overlap about 24 months | 128 |
-> | 3 | Casey Mockup | CEO, Illustrative Inc. | Placeholder Systems 2016–2019, overlap about 30 months. Same function. | 121 |
-> | 4 | Morgan Specimen | Engineer, Example Corp | Current colleague, dates unknown | 118 |
-> | 5 | Taylor Dummy | Advisor, Sample Labs | Example Corp 2018–2020, overlap about 12 months. Also Sample University. | 109 |
+> | Rank | Name | Now | Shared history |
+> |------|------|-----|----------------|
+> | 1 | Riley Placeholder | VP Product, Sample Labs | Example Corp 2019–2023, same time as Alex (about 40 months). Founder role there. |
+> | 2 | Jordan Sample | Partner, Demo Ventures | Example Corp 2020–2022, overlap about 24 months |
+> | 3 | Casey Mockup | CEO, Illustrative Inc. | Placeholder Systems 2016–2019, overlap about 30 months. Same function. |
+> | 4 | Morgan Specimen | Engineer, Example Corp | Current colleague, dates unknown |
+> | 5 | Taylor Dummy | Advisor, Sample Labs | Example Corp 2018–2020, overlap about 12 months. Also Sample University. |
 >
 > Saved as the private list "Likely trusted connections: Alex Example" (38 members,
 > verified). Shared work history suggests a relationship but doesn't confirm one.

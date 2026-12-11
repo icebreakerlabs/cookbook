@@ -27,6 +27,7 @@ gracefully and tell you when a step needs one. Full tool reference:
 | [`find-hiring-in-your-network`](skills/find-hiring-in-your-network) | Start from your network, group it by company, and rank companies by hiring signals and how well you know people there. Read only; offers a list or a monitor at the end. |
 | [`network-lead-scan`](skills/network-lead-scan) | Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a shared team list. |
 | [`referral-jam`](skills/referral-jam) | Find people in a new teammate's network who fit your open roles, and draft referral notes they can send. |
+| [`find-trusted-connections`](skills/find-trusted-connections) | Rank someone's 1st-degree connections by shared work history, cut the list where ties turn weak, and save it as a list. Optional monitor, feedback, syncs and contact info. |
 | [`sync-team-trusted-connections`](skills/sync-team-trusted-connections) | For team admins: find a teammate's closest connections, pick who to sync, and queue syncs for them. |
 | [`sync-trusted-connections`](skills/sync-trusted-connections) | Find the people you're closest to, see who's synced, and queue syncs for the ones you pick. |
 | [`report-unsynced-teammates`](skills/report-unsynced-teammates) | See which teammates and collaborators haven't synced their LinkedIn, X, or GitHub, then queue the missing syncs. |

@@ -222,6 +222,14 @@ manage_list_monitor_tool(action="save", list_id="<id>", teamDomainScope="<team.c
   enabled=true, text_rule="<optional plain-language filter>")
 ```
 
+For a personal list, leave out `teamDomainScope`:
+
+```
+manage_list_monitor_tool(action="get", list_id="<id>")
+manage_list_monitor_tool(action="save", list_id="<id>",
+  enabled=true, text_rule="<optional plain-language filter>")
+```
+
 Confirm with: "Turn on a daily digest for this list, sent to <email>? You can add a
 filter like 'only posts about hiring'. It won't trigger a fresh scrape, so the
 first email may be quiet."

@@ -114,7 +114,7 @@ Add `teamDomainScope="<team.com>"` if you're syncing for a team.
     social_paths=[<shortlist paths>])
   ```
 
-- If the user is part of a team, offer to turn on a monitor for that list: a
+- Offer to turn on a monitor for that list: a
   general one with
   `manage_list_monitor_tool(action="save", list_id="<id>", enabled=true)` and
   no `text_rule`, or a specific one using a `monitor-*` skill (hiring,

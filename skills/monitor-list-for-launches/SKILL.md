@@ -1,7 +1,7 @@
 ---
 name: monitor-list-for-launches
 slug: monitor-list-for-launches
-description: Get a daily email when someone on your team list posts a product launch or major update.
+description: Get a daily email when someone on your list posts a product launch or major update.
 updated: 2026-12-12
 requires: Icebreaker MCP. Pro for a personal list, or a team plan (Starter or higher) for a team list. Manage-members permission on a team list.
 ---

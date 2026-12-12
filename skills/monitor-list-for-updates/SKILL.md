@@ -1,7 +1,7 @@
 ---
 name: monitor-list-for-updates
 slug: monitor-list-for-updates
-description: Get a daily email of everything people on your team list post.
+description: Get a daily email of everything people on your list post.
 updated: 2026-12-12
 requires: Icebreaker MCP. Pro for a personal list, or a team plan (Starter or higher) for a team list. Manage-members permission on a team list.
 ---

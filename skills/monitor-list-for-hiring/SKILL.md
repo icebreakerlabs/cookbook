@@ -1,7 +1,7 @@
 ---
 name: monitor-list-for-hiring
 slug: monitor-list-for-hiring
-description: Get a daily email when someone on your team list posts about hiring.
+description: Get a daily email when someone on your list posts about hiring.
 updated: 2026-12-12
 requires: Icebreaker MCP. Pro for a personal list, or a team plan (Starter or higher) for a team list. Manage-members permission on a team list.
 ---

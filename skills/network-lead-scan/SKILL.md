@@ -1,7 +1,7 @@
 ---
 name: network-lead-scan
 slug: network-lead-scan
-description: Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a shared team list.
+description: Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a saved list, shared with the team or personal.
 updated: 2026-12-12
 requires: Icebreaker MCP. Free plan for search. A team plan (Starter or higher) to save the shared team list, or Pro to save a personal list instead.
 ---
@@ -328,11 +328,13 @@ team and wants the list saved, offer a personal list instead: leave out
 (https://www.icebreaker.xyz/plans), and its URL is
 `https://app.icebreaker.xyz/lists/<id>`.
 
-If it returns a
+For a team list, if it returns a
 "free plan" / 403 entitlement error, that's usually a transient connector
 reconnect dropping the team entitlement. Retry; check
 `get_entitlements_tool(teamDomainScope="<team.com>")` returns success. Surface
-the team list URL: `https://app.icebreaker.xyz/teams/<team.com>/lists/<id>`.
+the team list URL: `https://app.icebreaker.xyz/teams/<team.com>/lists/<id>`. For a
+personal list, a plan error means the user doesn't have Pro; say so and don't
+retry it as a team list.
 
 ## 8. Report honestly
 

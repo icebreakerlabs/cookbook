@@ -1,7 +1,7 @@
 ---
 name: monitor-list-for-fundraises
 slug: monitor-list-for-fundraises
-description: Get a daily email when someone on your team list announces a raise or an investment.
+description: Get a daily email when someone on your list announces a raise or an investment.
 updated: 2026-12-12
 requires: Icebreaker MCP. Pro for a personal list, or a team plan (Starter or higher) for a team list. Manage-members permission on a team list.
 ---

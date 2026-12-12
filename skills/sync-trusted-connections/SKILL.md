@@ -2,7 +2,7 @@
 name: sync-trusted-connections
 slug: sync-trusted-connections
 description: Find the people you're closest to, see who's synced, and queue syncs for the ones you pick.
-updated: 2026-11-17
+updated: 2026-12-12
 requires: Icebreaker MCP. Any plan including free. Your own network synced.
 ---
 
@@ -118,9 +118,9 @@ Add `teamDomainScope="<team.com>"` if you're syncing for a team.
   general one with
   `manage_list_monitor_tool(action="save", list_id="<id>", enabled=true)` and
   no `text_rule`, or a specific one using a `monitor-*` skill (hiring,
-  fundraising, partnerships, product launches, role changes). Monitors only
-  work on team lists, so if they want one, create the list with
-  `teamDomainScope="<team.com>"` (Starter or higher).
+  fundraising, partnerships, product launches, role changes). A personal list
+  can have a monitor on Pro. For a team list, create it with
+  `teamDomainScope="<team.com>"`, which needs a team plan (Starter or higher).
 
 ## Safety
 

@@ -2,8 +2,8 @@
 name: find-trusted-connections
 slug: find-trusted-connections
 description: Rank someone's 1st-degree connections by shared work history, find the natural cutoff, and save the likely-trusted people as a list. Then optionally monitor it, collect feedback, edit it, queue syncs, or look up contact info.
-updated: 2026-12-11
-requires: Icebreaker MCP. Starter or higher for lists, monitors and contact info. The person's LinkedIn network must already be synced.
+updated: 2026-12-12
+requires: Icebreaker MCP. Pro for personal lists, personal monitors and basic contact info; team lists and team monitors need a team plan (Starter or higher). The person's LinkedIn network must already be synced.
 ---
 
 # Find trusted connections
@@ -29,7 +29,7 @@ closest to", "build a list of the people <person> has worked with", or "map
   have access to (your own, or a teammate's who is on your team).
 - **Team domain** (optional): the team to save the list under, such as
   `<team.com>`. Get it from `get_entitlements_tool()` → `company_domain`. Omit it
-  for a personal list. Monitors only work on team lists.
+  for a personal list. Personal lists can have monitors on Pro.
 - **Anything to emphasize** (optional): employers or schools that matter more
   than usual, or a maximum list size.
 
@@ -210,14 +210,11 @@ one before you run it.
 ### Create a monitor
 
 Gets a daily email digest (around 9am ET) of what the people on the list post.
-Needs a team list and Starter or higher. A personal list can't have a monitor. If
-the list is personal, offer to copy it to a team first:
+A personal list can have a monitor on Pro. A team list needs a team plan (Starter
+or higher) on that team.
 
-```
-manage_list_tool(action="duplicate", list_id="<id>", teamDomainScope="<team.com>")
-```
-
-Check for an existing monitor (one per list), then save:
+Check for an existing monitor (one per list), then save. Pass `teamDomainScope`
+for a team list, and leave it out for a personal list:
 
 ```
 manage_list_monitor_tool(action="get", list_id="<id>", teamDomainScope="<team.com>")

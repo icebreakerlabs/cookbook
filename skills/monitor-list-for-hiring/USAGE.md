@@ -2,7 +2,7 @@
 
 ## Summary
 
-Use this skill to attach a daily monitor to a team list so you get email when people on that list post about hiring or growing their team.
+Use this skill to attach a daily monitor to a list so you get email when people on that list post about hiring or growing their team.
 
 ## What you get
 

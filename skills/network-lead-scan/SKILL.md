@@ -1,9 +1,9 @@
 ---
 name: network-lead-scan
 slug: network-lead-scan
-description: Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a shared team list.
-updated: 2026-11-17
-requires: Icebreaker MCP. Free plan for search. Starter or higher to save a shared list.
+description: Search one person's whole network for people who fit a profile you describe. Returns a ranked shortlist and a saved list, shared with the team or personal.
+updated: 2026-12-12
+requires: Icebreaker MCP. Free plan for search. A team plan (Starter or higher) to save the shared team list, or Pro to save a personal list instead.
 ---
 
 # Network lead scan
@@ -321,11 +321,20 @@ manage_list_tool(action="create", name="<Person>'s <Role> Shortlist",
   social_paths=<contents of paths.json>)
 ```
 
-Notes: the param is **`teamDomainScope`** (not `team_domain`). If it returns a
+Notes: the param is **`teamDomainScope`** (not `team_domain`). This saves a team
+list, which needs a team plan (Starter or higher) on that team. If the user has no
+team and wants the list saved, offer a personal list instead: leave out
+`teamDomainScope` and `share_state`. A personal list needs Pro
+(https://www.icebreaker.xyz/plans), and its URL is
+`https://app.icebreaker.xyz/lists/<id>`.
+
+For a team list, if it returns a
 "free plan" / 403 entitlement error, that's usually a transient connector
 reconnect dropping the team entitlement. Retry; check
 `get_entitlements_tool(teamDomainScope="<team.com>")` returns success. Surface
-the team list URL: `https://app.icebreaker.xyz/teams/<team.com>/lists/<id>`.
+the team list URL: `https://app.icebreaker.xyz/teams/<team.com>/lists/<id>`. For a
+personal list, a plan error means the user doesn't have Pro; say so and don't
+retry it as a team list.
 
 ## 8. Report honestly
 

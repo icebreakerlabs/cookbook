@@ -6,7 +6,7 @@ Use this skill to scan one named person's full Icebreaker network against a prof
 
 ## What you get
 
-A browsable view of that person's network, a tiered shortlist CSV, and optionally a shared Icebreaker list your team can use. Saving the list needs Starter or higher.
+A browsable view of that person's network, a tiered shortlist CSV, and optionally a shared Icebreaker list your team can use. Saving the shared team list needs a team plan (Starter or higher). A personal list needs Pro.
 
 ## Example asks
 

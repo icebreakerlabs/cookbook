@@ -2,7 +2,7 @@
 
 ## Summary
 
-Use this skill to attach a daily monitor to a team list so you get email when people on that list share product launches or major updates.
+Use this skill to attach a daily monitor to a list so you get email when people on that list share product launches or major updates.
 
 ## What you get
 

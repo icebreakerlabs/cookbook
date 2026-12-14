@@ -2,7 +2,7 @@
 
 ## Summary
 
-Use this skill to attach a daily monitor to a team list so you get a daily email with everything those people post, with no keyword filter.
+Use this skill to attach a daily monitor to a list so you get a daily email with everything those people post, with no keyword filter.
 
 ## What you get
 
